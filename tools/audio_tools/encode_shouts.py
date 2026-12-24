@@ -21,6 +21,9 @@ the shout sits at the same loudness in the 3DS mix.
     python encode_shouts.py --apply    # write rebuilt archives to out/
 """
 import os
+import sys as _sys
+_sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import steamroot
 import struct
 import subprocess
 import sys
@@ -37,8 +40,8 @@ import mca
 from dgs2tool.arc import parse_arc, build_arc_bytes
 
 FF = os.environ.get('FFMPEG', 'ffmpeg')   # set FFMPEG if it is not on PATH
-# Chronicles PC install: point TGAAC_STEAM at .../nativeDX11x64
-STEAM = os.path.join(os.environ.get('TGAAC_STEAM', ''), 'sound', 'se')
+# TGAAC_STEAM: the Chronicles PC install folder, or its nativeDX11x64 folder
+STEAM = os.path.join(steamroot.native(), 'sound', 'se')
 ARCDIR = os.path.join(ROOT, 'basegame', 'rom', 'archive')
 OUTDIR = os.path.join(HERE, 'out')
 MAX_GAIN = 2.0          # +6 dB ceiling, so a quiet take is not blown up

@@ -28,6 +28,9 @@ updated to agree with the rebuilt header or the stream will not play -- that
 mismatch is what made an earlier build silent.
 """
 import os
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import steamroot
 import argparse
 import re
 import shutil
@@ -50,7 +53,7 @@ SCRATCH = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Chronicles voice folder, so one tool serves both.
 GAME_ROOT = {'t2': ('tut', 'dgs2base', 'romfs'), 't1': ('tut', 't1jap', 'romfs')}
 JP = None
-PC = os.path.join(os.environ.get('TGAAC_STEAM', ''), 'nativeDX11x64', 'sound', 'stream', 'voice', 'wav')
+PC = os.path.join(steamroot.native(), 'sound', 'stream', 'voice', 'wav')
 FFMPEG = os.environ.get('FFMPEG', 'ffmpeg')
 
 QUIET = 150                   # below this counts as silence at a clip's edges

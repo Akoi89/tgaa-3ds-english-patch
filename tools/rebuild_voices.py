@@ -29,6 +29,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import steamroot  # noqa: E402
 sys.path.insert(0, os.environ.get('AUDIO_TOOLS',
                                   os.environ.get('AUDIO_TOOLS', '.')))
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
@@ -37,8 +38,7 @@ import mca                                                      # noqa: E402
 import gaptrim                                                  # noqa: E402
 
 BS = chr(92)
-PC = os.path.join(os.environ.get('TGAAC_STEAM', os.environ.get('TGAAC_STEAM', '')),
-                  'nativeDX11x64', 'sound', 'stream', 'voice', 'wav')
+PC = os.path.join(steamroot.native(), 'sound', 'stream', 'voice', 'wav')
 FFMPEG = os.environ.get('FFMPEG', 'ffmpeg')
 FULL = 32728
 MIN_GAIN = 1000

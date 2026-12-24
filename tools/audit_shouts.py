@@ -11,6 +11,9 @@ NOTE the path is sound/se, NOT sound/stream/se -- the streamed story voices live
 under stream/, the shouts do not, and mixing the two reports zero matches.
 """
 import os
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import steamroot
 import glob
 import hashlib
 import sys
@@ -20,7 +23,7 @@ sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 from dgs2tool.arc import parse_arc
 
 BS = chr(92)
-PCSE = os.path.join(os.environ.get('TGAAC_STEAM', ''), 'nativeDX11x64', 'sound', 'se')
+PCSE = os.path.join(steamroot.native(), 'sound', 'se')
 
 
 def shouts(root):

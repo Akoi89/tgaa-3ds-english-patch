@@ -34,6 +34,9 @@ Japanese audio once got published as a fix.
     python fit_slots.py --apply      rewrite the .mca files and their indexes
 """
 import os
+import sys as _sys
+_sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import steamroot
 import re
 import struct
 import subprocess
@@ -52,8 +55,8 @@ import mca
 from encode_shouts import decode_wav
 from gallery_map import build as build_map
 
-# Chronicles PC install: point TGAAC_STEAM at .../nativeDX11x64
-SPECIAL = os.path.join(os.environ.get('TGAAC_STEAM', ''), 'sound', 'stream', 'special', 'wav')
+# TGAAC_STEAM: the Chronicles PC install folder, or its nativeDX11x64 folder
+SPECIAL = os.path.join(steamroot.native(), 'sound', 'stream', 'special', 'wav')
 FFMPEG = os.environ.get('FFMPEG', 'ffmpeg')   # set FFMPEG if it is not on PATH
 OURS, CAPCOM = os.path.join(ROOT, 'bounce', 'rev'), os.path.join(ROOT, 'bounce', 'engd')
 BS = chr(92)

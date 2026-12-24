@@ -85,28 +85,50 @@ def read_icon(ncch):
 
 def main():
     cci, src, out = sys.argv[1:4]
+    for given in (cci, src):
+        if os.path.exists(out) and os.path.samefile(out, given):
+            raise SystemExit('the output is the same file as an input: %s' % given)
+    part = out + '.part'
+    if os.path.lexists(part):
+        raise SystemExit('%s already exists, move it away first' % part)
+    try:
+        swap(cci, src, part, os.path.basename(out))
+        os.replace(part, out)       # only a verified file gets the output name
+    finally:
+        if os.path.lexists(part):
+            os.remove(part)
+
+
+def swap(cci, src, part, name):
     pictures = cci_exefs_icon(cci)
     c = Cia(src)
     new0 = patch_ncch_icon(c.contents[0], pictures)
-    # meta block: SMDH sits after the 0x400-byte meta header
-    raw = bytearray(c.raw)
-    mo = len(raw) - len(c.trailer)
+    # meta block: SMDH sits after the 0x400-byte meta header. Cia.write appends
+    # c.trailer, not c.raw, so the patched SMDH has to go into the trailer (patching
+    # c.raw was silently dropped, which left the CIA's own icon unchanged).
     i = c.trailer.find(b'SMDH')
     if i >= 0:
-        raw[mo + i:mo + i + len(c.trailer) - i] = patch_smdh(c.trailer[i:], pictures)
-        c.raw = bytes(raw)
-    c.write(out, replace={0: new0})
+        c.trailer = c.trailer[:i] + patch_smdh(c.trailer[i:], pictures)
+    c.write(part, replace={0: new0})
 
-    v = Cia(out)
+    v = Cia(part)
     blob, ok_file, ok_sb = read_icon(v.contents[0])
-    same_pic = blob[LARGE:LARGE + LARGE_LEN] == pictures[LARGE:LARGE + LARGE_LEN]
+    same_pic = (blob[LARGE:LARGE + LARGE_LEN] == pictures[LARGE:LARGE + LARGE_LEN]
+                and blob[SMALL:SMALL + SMALL_LEN] == pictures[SMALL:SMALL + SMALL_LEN])
     title_en = blob[8 + 0x200 + 0x80:8 + 0x200 + 0x180].decode('utf-16le', 'replace').rstrip('\0')
     print('%s: version %s, exefs file hash %s, exefs superblock hash %s, picture is the cartridge one: %s'
-          % (os.path.basename(out), v.version(), 'OK' if ok_file else 'BAD', 'OK' if ok_sb else 'BAD', same_pic))
+          % (name, v.version(), 'OK' if ok_file else 'BAD', 'OK' if ok_sb else 'BAD', same_pic))
     print('English long title kept: %r' % title_en.replace('\n', ' / '))
-    if not (ok_file and ok_sb and same_pic):
-        os.remove(out)
-        raise SystemExit('verification failed, output removed')
+    j = v.trailer.find(b'SMDH')
+    meta_ok = True      # a CIA with no meta block has nothing to check
+    if j >= 0:
+        meta_ok = (v.trailer[j + LARGE:j + LARGE + LARGE_LEN] == pictures[LARGE:LARGE + LARGE_LEN]
+                   and v.trailer[j + SMALL:j + SMALL + SMALL_LEN] == pictures[SMALL:SMALL + SMALL_LEN])
+    else:
+        print('note: this CIA has no meta icon block, so only the ExeFS icon was swapped')
+    print('CIA meta icon is the cartridge one: %s' % meta_ok)
+    if not (ok_file and ok_sb and same_pic and meta_ok):
+        raise SystemExit('verification failed, nothing written')
 
 
 if __name__ == '__main__':

@@ -34,9 +34,56 @@ def pad32(d):
     return d + bytes((-len(d)) % 32)
 
 
+def plain_path(x):
+    """x without the //?/ prefix, resolved, for comparing."""
+    s = x.replace('/', '\\')
+    if s.startswith('\\\\?\\'):
+        s = s[4:]
+        if s[:4].upper() == 'UNC\\':
+            s = '\\' + s[3:]
+        x = s
+    return os.path.normcase(os.path.realpath(x))
+
+
+def self_and_parents(p):
+    p = os.path.abspath(p)
+    while True:
+        yield p
+        up = os.path.dirname(p)
+        if up == p:
+            return
+        p = up
+
+
+def overlaps(a, b):
+    """True if the two folders are the same or one sits inside the other."""
+    ra, rb = plain_path(a), plain_path(b)
+    try:
+        if os.path.commonpath([ra, rb]) in (ra, rb):
+            return True
+    except ValueError:      # different drives
+        pass
+    # aliases the text cannot show (another name for the same folder)
+    for one, other in ((a, b), (b, a)):
+        if os.path.exists(one) and any(os.path.exists(p) and os.path.samefile(one, p)
+                                       for p in self_and_parents(other)):
+            return True
+    return False
+
+
 def main():
     src, work = sys.argv[1], sys.argv[2]
     jp = sys.argv[3] if len(sys.argv) > 3 else None
+    # work_tree is deleted and recreated, so it must not be, contain or sit
+    # inside src_tree or jp_tree (a folder given twice used to delete its own source).
+    if not os.path.isdir(src):
+        raise SystemExit('src_tree %s is not a folder' % src)
+    if jp and not os.path.isdir(jp):
+        raise SystemExit('jp_tree %s is not a folder' % jp)
+    for name, tree in (('src_tree', src), ('jp_tree', jp)):
+        if tree and overlaps(tree, work):
+            raise SystemExit('refusing: %s and work_tree overlap (%s, %s); '
+                             'work_tree is deleted first' % (name, tree, work))
     if os.path.isdir(work):
         shutil.rmtree(work)
     shutil.copytree(src, work)

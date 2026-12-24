@@ -14,6 +14,9 @@ msg_cmn/UI_cmn stay untouched except for the one font00_jpn.gfd member.
 import importlib.util
 import json
 import os
+import sys as _sys
+_sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import steamroot
 import shutil
 import sys
 from pathlib import Path
@@ -50,7 +53,7 @@ def main():
         members['UI/0_system/00_font/font03_jpn.gfd'])
 
     pc_arc = parse_arc(Path(
-        os.path.join(os.environ.get('TGAAC_STEAM', ''), 'archive', 'font_eng.arc')).read_bytes())
+        os.path.join(steamroot.native(), 'archive', 'font_eng.arc')).read_bytes())
     pc_members = {e.name: e.data for e in pc_arc['entries']}
     (TMP / 'font00_eng.gfd').write_bytes(
         pc_members['UI/0_system/00_font/font00_eng.gfd'])

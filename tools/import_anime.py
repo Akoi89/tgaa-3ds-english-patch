@@ -29,6 +29,7 @@ Streamed, so the slot rule applies: the result is padded back to Capcom's exact
 file size. ADPCM is fixed-bitrate and the durations match, so it fits.
 """
 import os
+import steamroot
 import argparse
 import collections
 import shutil
@@ -53,9 +54,7 @@ SCRATCH = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # dlc_story_audit\basegame\rom\sound\stream\anime.
 JP = os.environ.get('ANIME_JP') or os.path.join(
     SCRATCH, 'tut', 't1jap', 'romfs', 'sound', 'stream', 'anime')
-PC = os.path.join(os.environ.get('TGAAC_STEAM',
-                                 os.environ.get('TGAAC_STEAM', '')),
-                  'nativeDX11x64', 'sound', 'stream', 'anime', 'wav')
+PC = os.path.join(steamroot.native(), 'sound', 'stream', 'anime', 'wav')
 FFMPEG = (os.environ.get('FFMPEG') or 'ffmpeg')
 STEMS = ('_MUSIC', '_SE', '_VOICE_eng')
 # 256-byte block interleave. CONFIRMED BY EAR 2026-08-31 after a frame-

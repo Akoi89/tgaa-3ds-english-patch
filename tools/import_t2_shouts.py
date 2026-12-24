@@ -23,6 +23,9 @@ Note sound/se, NOT sound/stream/se -- the streamed story voices live under
 stream/ and the shouts do not.
 """
 import os
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import steamroot
 import argparse
 import shutil
 import struct
@@ -42,7 +45,7 @@ from dgs2tool.arc import build_arc_bytes, parse_arc            # noqa: E402
 BS = chr(92)
 SCRATCH = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JPROOT = os.path.join(SCRATCH, 'tut', 'dgs2base', 'romfs')
-PCSE = os.path.join(os.environ.get('TGAAC_STEAM', ''), 'nativeDX11x64', 'sound', 'se')
+PCSE = os.path.join(steamroot.native(), 'sound', 'se')
 FFMPEG = os.environ.get('FFMPEG', 'ffmpeg')
 QUIET = 150
 

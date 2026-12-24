@@ -20,6 +20,9 @@ where romfs_root_dir holds idxN_dir/ trees extracted from the DLC.
 """
 import glob
 import os
+import sys as _sys
+_sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import steamroot
 import struct
 import sys
 
@@ -32,7 +35,7 @@ import dsp
 import mca
 from encode_shouts import decode_wav, rebuild_mca, MAX_GAIN
 
-STEAM = os.path.join(os.environ.get('TGAAC_STEAM', ''), 'sound', 'se')
+STEAM = os.path.join(steamroot.native(), 'sound', 'se')
 
 
 def english_for(fname):

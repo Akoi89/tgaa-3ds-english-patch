@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Gate a condensed TGAA build before it is packed into a CIA.
 
-  python verify.py <work-romfs> <shipped-romfs> <upstream-romfs> <CAP>
+  python verify.py <work-romfs> <shipped-romfs> <upstream-romfs> <font00.gfd> [CAP]
 
 Four checks, all of which have caught a real shipped bug:
 
@@ -67,11 +67,27 @@ def lines(pg):
     return [l.strip() for l in re.sub(r'<[^>]*>', '', pg).replace('\r', '').split('\n') if l.strip()]
 
 
+def entry_map(entries):
+    """Key every entry by (label, n): n counts earlier entries with the same
+    label, so unlabelled and duplicate-label entries stay separate instead of
+    collapsing onto the last one."""
+    seen, out = {}, {}
+    for e in entries:
+        lab = e['label'] or ''
+        n = seen.get(lab, 0)
+        seen[lab] = n + 1
+        out[(lab, n)] = e['text']
+    return out
+
+
+parse_bad = []
+
+
 def ents(p):
     try:
-        return {(e['label'] or ''): e['text']
-                for e in parse_gmd_bytes(open(p, 'rb').read())['entries']}
-    except Exception:
+        return entry_map(parse_gmd_bytes(open(p, 'rb').read())['entries'])
+    except Exception as e:
+        parse_bad.append((p, '%s: %s' % (type(e).__name__, e)))
         return {}
 
 
@@ -88,7 +104,14 @@ def tree(root):
 
 w_over, three_ours, three_theirs, drift, drift_ship, ungreen, changed = [], [], [], [], [], [], 0
 info_three = 0
+for d in (WRK, SHIP, UP):
+    if not os.path.isdir(d):
+        raise SystemExit('folder not found: %s' % d)
 W, S, U = tree(WRK), tree(SHIP), tree(UP)
+for name, other, root in (('shipped', S, SHIP), ('upstream', U, UP)):
+    if not set(W) & set(other):
+        raise SystemExit('0 .gmd files compared: %s shares no file with the %s tree %s'
+                         % (WRK, name, root))
 STATEMENT = re.compile(r'^L_EXAM_\d+$')
 CAPTION = re.compile(r'(evidence|cast)_caption')     # Court Record widget: 4 lines
 
@@ -104,7 +127,6 @@ for rel, p in sorted(W.items()):
     we, ue = ents(p), ents(U[rel]) if rel in U else {}
     se = ents(S[rel]) if rel in S else {}
     for label, t in we.items():
-        label = label or ''
         pages = t.split('<PAGE>')
         up_text = ue.get(label)
         up_pages = up_text.split('<PAGE>') if up_text is not None else None
@@ -164,11 +186,14 @@ print('    3a. statement drift vs upstream: %d' % len(drift))
 print('    3b. statement drift vs shipped : %d' % len(drift_ship))
 print('    4. pages that lost green <E008>: %d' % len(ungreen))
 print('       files changed vs shipped   : %d' % changed)
+print('       files that did not parse   : %d' % len(parse_bad))
+for r in parse_bad[:12]:
+    print('    %-15s %s' % ('PARSE ERROR', r))
 for tag, rows in (('OVER CAP', w_over), ('STATEMENT >2 LINES', three_ours),
                   ('DRIFT vs UP', drift), ('DRIFT vs SHIP', drift_ship),
                   ('LOST GREEN', ungreen)):
     for r in rows[:12]:
         print('    %-15s %s' % (tag, r))
-bad = len(w_over) + len(three_ours) + len(drift) + len(drift_ship) + len(ungreen)
+bad = len(w_over) + len(three_ours) + len(drift) + len(drift_ship) + len(ungreen) + len(parse_bad)
 print('\n  %s' % ('PASS' if not bad else 'FAIL - %d problem(s)' % bad))
 sys.exit(1 if bad else 0)

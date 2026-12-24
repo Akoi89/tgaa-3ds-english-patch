@@ -27,13 +27,31 @@ TAG = re.compile(r'<[^>]*>')
 fail = []
 
 
+def entry_map(entries):
+    """Key every entry by (label, n): n counts earlier entries with the same
+    label, so unlabelled and duplicate-label entries stay separate instead of
+    collapsing onto the last one."""
+    seen, out = {}, {}
+    for e in entries:
+        lab = e['label'] or ''
+        n = seen.get(lab, 0)
+        seen[lab] = n + 1
+        out[(lab, n)] = e['text']
+    return out
+
+
 def rel_set(root):
     return {os.path.relpath(p, root).replace(os.sep, '/')
             for p in glob.glob(os.path.join(root, '**', '*'), recursive=True)
             if os.path.isfile(p)}
 
 
+for d in (WRK, SHIP):
+    if not os.path.isdir(d):
+        sys.exit('folder not found: %s' % d)
 w_files, s_files = rel_set(WRK), rel_set(SHIP)
+if not any(f.endswith('.gmd') for f in w_files & s_files):
+    sys.exit('0 .gmd files to compare between %s and %s -- wrong path?' % (WRK, SHIP))
 added, lost = w_files - s_files, s_files - w_files
 empty = [f for f in w_files if os.path.getsize(os.path.join(WRK, f)) == 0]
 print('A  files: work %d, shipped %d | added %d, lost %d, empty %d'
@@ -60,10 +78,10 @@ for f in sorted(w_files & s_files):
         continue
     changed.append(f)
     dirs[os.path.dirname(f)] += 1
-    we = {(e['label'] or ''): e['text'] for e in parse_gmd_bytes(wb)['entries']}
-    se = {(e['label'] or ''): e['text'] for e in parse_gmd_bytes(sb)['entries']}
+    we = entry_map(parse_gmd_bytes(wb)['entries'])
+    se = entry_map(parse_gmd_bytes(sb)['entries'])
     if set(we) != set(se):
-        entry_bad.append((f, sorted(set(we) ^ set(se))[:4]))
+        entry_bad.append((f, sorted(set(we) ^ set(se), key=str)[:4]))
     for lab in set(we) & set(se):
         if we[lab] == se[lab]:
             continue

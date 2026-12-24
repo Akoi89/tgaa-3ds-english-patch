@@ -25,6 +25,9 @@ correctly if the sampling rule turns out to differ slightly.
     python rebuild_font03.py <romfs_dir> [--apply]
 """
 import os
+import sys as _sys
+_sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import steamroot
 import struct
 import sys
 
@@ -39,7 +42,7 @@ from a4 import decode_a4, dims, morton
 from pctex import decode as pc_decode
 from dgs2tool.arc import parse_arc, build_arc_bytes
 
-FONT_ARC = os.path.join(os.environ.get('TGAAC_STEAM', ''), 'archive', 'font_eng.arc')
+FONT_ARC = os.path.join(steamroot.native(), 'archive', 'font_eng.arc')
 PC_GFD = 'UI/0_system/00_font/font00_eng.gfd'
 PC_TEX = 'UI/0_system/00_font/font00_eng_00_ID_HQ.tex'
 DS_GFD = 'UI/0_system/00_font/font03_jpn.gfd'

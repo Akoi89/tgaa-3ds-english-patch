@@ -6,14 +6,17 @@ Japanese with the reason. Voice only -- BGM and sound effects are excluded, so
 `sound/stream/bgm` and non `_v_` archive members do not inflate the totals.
 """
 import os
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import steamroot
 import glob, hashlib, os, sys
 sys.path.insert(0, os.environ.get('DGS2TOOL', '.'))
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 from dgs2tool.arc import parse_arc
 
 BS = chr(92)
-PCSE = os.path.join(os.environ.get('TGAAC_STEAM', ''), 'nativeDX11x64', 'sound', 'se')
-PCVO = os.path.join(os.environ.get('TGAAC_STEAM', ''), 'nativeDX11x64', 'sound', 'stream', 'voice', 'wav')
+PCSE = os.path.join(steamroot.native(), 'sound', 'se')
+PCVO = os.path.join(steamroot.native(), 'sound', 'stream', 'voice', 'wav')
 
 
 def eng_shout(member):

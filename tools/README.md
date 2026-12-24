@@ -4,7 +4,7 @@ This is the source for the changes layered on top of
 [senyarom/tgaa2-en-patch](https://github.com/senyarom/tgaa2-en-patch) to produce the
 builds on this repository's [releases page](../../../releases).
 
-senyarom's project is **GPL-3.0-or-later**, and 48 of the scripts here import their
+senyarom's project is **GPL-3.0-or-later**, and 92 of the scripts here import their
 `dgs2tool` modules directly. These are derivative works, so they carry the same licence.
 See [`../LICENSE`](../LICENSE). Publishing them is the licence working as intended, not a
 favour: the same terms that let this project exist require it to pass the freedom on.
@@ -17,8 +17,24 @@ several scripts are single-use, and some exist only to prove a thing was safe to
 that used to be hardcoded are now environment variables, but nothing here has been
 hardened for anyone else's machine.
 
-It is published so that anyone can verify or rebuild what the releases contain. That is
-the standard the GPL sets, and the one this project follows.
+It is published so that the changes in the releases can be checked and mostly rebuilt.
+It is not a complete rebuild kit. Some steps are not here:
+
+- The script that split a CIA into its contents for the video work (`split_v17.py`, and
+  the `build_vNN.py` scripts that went with it) was not kept. The `Cia` class in
+  `cia.py` reads a CIA's contents, but `video_inject/inject_videos.py` still calls the
+  old script, so it stops at that step.
+- The seven-wheel lock fix needs a patched camera file (`scene/lock/lock.lcm`) and a patched
+  `.code`. Both are Capcom's data with changes, so they are not included.
+  `lock_patch/` holds the scripts that generate the code patch (they need
+  `keystone-engine` and `capstone`), and `LOCK_PATCH_NOTES.md` in the project describes the camera edit.
+- The scripts that unpacked and rebuilt the HOME menu manual, and most of the one-off scripts
+  that applied a single version's text and picture fixes and packed that release, aren't here
+  either.
+
+What is here is the main tooling, and most scripts have only been run on the machine they
+were written on. Several were written for one build and still carry that build's file names.
+`build_rhdn_patches.py` is the older version of `build_rhdn_patches_v15.py`.
 
 **No game data is included here, and none will be.** Every script expects you to supply
 your own extracted content.
@@ -29,20 +45,23 @@ your own extracted content.
 |---|---|
 | A checkout of [senyarom/tgaa2-en-patch](https://github.com/senyarom/tgaa2-en-patch) | the `dgs2tool` package most of this imports |
 | Python 3, with `pillow` and `numpy` | image and audio work |
+| `opencv-python`, `av`, `etcpak`, `narc`, `torch` | only for the scripts that import them (scoresheet and cover images, DLC voices, textures, the LaMa model) |
+| `capstone` and `keystone-engine` | only for `lock_patch/` |
 | `ffmpeg` | audio and video re-encoding |
 | [`3dstool`](https://github.com/dnasdw/3dstool) | unpacking and rebuilding CIA contents |
+| `ctrtool` and `xdelta3` | the scripts that make the patch files and zips, and a couple in `banner_tools/` |
 | *The Great Ace Attorney Chronicles* on PC | the source of Capcom's official English audio |
 
 ## Environment variables
 
-Nothing is hardcoded to a machine any more. Set what a given script needs:
+Most paths come from environment variables. Set what a given script needs:
 
 | variable | what it points at |
 |---|---|
 | `DGS2TOOL` | your checkout of senyarom/tgaa2-en-patch |
 | `FFMPEG` | the ffmpeg binary, if it is not on `PATH` |
 | `THREEDSTOOL` | the 3dstool binary, if it is not on `PATH` |
-| `TGAAC_STEAM` | the Chronicles PC install, at `.../nativeDX11x64` |
+| `TGAAC_STEAM` | the Chronicles PC install: either the folder that holds `nativeDX11x64`, or `nativeDX11x64` itself (every script that reads this variable accepts both; a few in `dlc_ai_voice/`, `jpvoice/` and `banner_tools/` ignore it and look for a `TGAAC Steam` folder inside the project folder instead) |
 | `AZAHAR` | the Azahar emulator binary (the driving rig only) |
 | `BANNER_ART`, `BANNER_OUT`, `SWEEP_OUT` | input and output folders for specific scripts |
 | `TGAA_ROOT` | the project folder these scripts were written against |
@@ -59,6 +78,7 @@ Nothing is hardcoded to a machine any more. Set what a given script needs:
 | `arc_tools/` | reading and rebuilding `.arc` archives |
 | `font_investigation/` | glyph advance measurement, caption fitting, and the review-page builder |
 | `cover_build/` | rebuilding the DLC magazine covers from the official Chronicles banners |
+| `lock_patch/` | the generators for the seven-wheel lock code patch (see the list above of what is missing) |
 | `tgaa2/` | second-game specific text work, including the DLC banners |
 | `video_inject/` | subtitling and re-encoding the commentary videos to Capcom's container spec |
 | `azrig/` | the emulator driving rig: screen capture, input, and a per-process audio meter used to measure what actually reaches the speaker |

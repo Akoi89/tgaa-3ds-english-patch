@@ -27,6 +27,9 @@ Capcom's own untouched data fails. Everything here compares against Capcom.
     python audit_all_audio.py             full report
 """
 import os
+import sys as _sys
+_sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import steamroot
 import re
 import struct
 import sys
@@ -43,7 +46,7 @@ from gallery_map import build as build_map
 from encode_shouts import decode_wav, steam_english
 from dgs2tool.arc import parse_arc
 
-SPECIAL = os.path.join(os.environ.get('TGAAC_STEAM', ''), 'sound', 'stream', 'special', 'wav')
+SPECIAL = os.path.join(steamroot.native(), 'sound', 'stream', 'special', 'wav')
 SEP = chr(92)
 REC, STRIDE = 0x1C, 0x24
 

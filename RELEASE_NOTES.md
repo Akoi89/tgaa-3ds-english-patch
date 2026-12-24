@@ -72,13 +72,14 @@ DLC for each game, plus optional xdelta patch zips for your own dumps.
 ## Known problems
 
 - Some shouts and story lines are still spoken in Japanese because Capcom never recorded English for them.
+- The first game's DLC magazine has empty pages for No.9 to 12 and a playable sample as No.13. They're Capcom's own slots. When I tried removing them the magazine showed errors in Azahar, so they stay.
 - The second game's end credits are Japanese on purpose.
 - Some text still runs past its box: second-game dialogue pages under the page arrow, a few first-game pages, and two lines in the fancier font.
 - The manual's logo, headings and diagrams are partly the older fan translation's, so a few show older names.
 - Japanese remains in the first game's DLC Picture Book (name tags, production scribbles).
 - The seven-wheel lock's cyan cursor is clipped slightly at the frame's edge on the first and last wheel. It's cosmetic.
 
-Testing: earlier versions of both games install and start on a 3DS, and a tester played the second game's DLC stories through on an original 3DS. The changes from v1.9p on haven't been tried on a 3DS; most of the v1.9u pages were seen in the Azahar emulator, but not the Episode 1 one from the tester's photo; of the v1.9v pages only Jezaille's Report was seen there; the v1.9t questions haven't been seen on screen at all; the v1.9s base patch was seen on the Azahar desktop app only, the seven-wheel lock opens in the Azahar emulator, but some other changes were checked only in the game's files, and the add-on below hasn't been tried with Luma or on a console. Nobody has played either main game through on a console. [TESTING.md](TESTING.md) has the detail; if anything looks wrong, [issue #1](../../issues/1) is the place.
+Testing: earlier versions of both games install and start on a 3DS, and a tester played the second game's DLC stories through on an original 3DS. Of the changes from v1.9p on, only the first game's Jezaille dialogue and report page have been confirmed on a 3DS, by a tester; most of the v1.9u pages were seen in the Azahar emulator, but not the Episode 1 one from the tester's photo (the tester has since said it displays properly); of the v1.9v pages only Jezaille's Report was seen there; the v1.9t questions haven't been seen on screen at all; the v1.9s base patch was seen on the Azahar desktop app only, the seven-wheel lock opens in the Azahar emulator, but some other changes were checked only in the game's files, and the add-on below hasn't been tried with Luma or on a console. Nobody has played either main game through on a console. [TESTING.md](TESTING.md) has the detail; if anything looks wrong, [issue #1](../../issues/1) is the place.
 
 ## Files
 
@@ -90,7 +91,7 @@ Per game, on the release page:
 - `TGAA1-3DS-English-JPvoice-v1.9v-xdelta.zip` / `TGAA2-3DS-English-JPvoice-v1.9v-xdelta.zip`: the Japanese-voice edition, same text and art, all audio Capcom's Japanese.
 - `HASHES_v1.9v.txt`: size, CRC32 and sha256 of the English xdelta sources, patches and results, both games. Your own source dump won't hash-match mine, and that's expected.
 
-The install steps are in the README. The release page also has an optional second-game add-on, `TGAA2-SevenWheelLock-LayeredFS-v1.9r.zip` (still the v1.9r file): the seven-wheel lock as loose files for Luma3DS or Azahar. Skip it if you're just installing the update. It's mainly for people porting the lock to another language: its scripts and tattoo are English, and its readme says which builds it fits. `LOCK_PATCH_NOTES.md` has the notes.
+The install steps are in the README. The release page also has an optional second-game add-on, `TGAA2-SevenWheelLock-LayeredFS-v1.9r.zip` (the v1.9r files, with a corrected readme): the seven-wheel lock as loose files for Luma3DS or Azahar. Skip it if you're just installing the update, and on a 3DS use the update instead, because I expect Luma to skip part of the add-on over an English update. It's mainly for people porting the lock to another language: its scripts and tattoo are English, and its readme says which builds it fits. `LOCK_PATCH_NOTES.md` has the notes.
 
 ## Credits
 

@@ -12,10 +12,13 @@ same order, so the JP name is the join key.
 """
 import glob
 import os
+import sys as _sys
+_sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import steamroot
 import re
 import sys
 
-SPECIAL = os.path.join(os.environ.get('TGAAC_STEAM', ''), 'sound', 'stream', 'special')
+SPECIAL = os.path.join(steamroot.native(), 'sound', 'stream', 'special')
 SEP = chr(92)
 
 

@@ -66,8 +66,9 @@ below). What each version changed is in [RELEASE_NOTES.md](RELEASE_NOTES.md).
   `TGAA1-3DS-English-v1.9v-xdelta.zip`, `TGAA2-3DS-English-v1.9v-xdelta.zip`,
   `TGAA1-README-v1.9v.txt`, `TGAA2-README-v1.9v.txt`, `HASHES_v1.9v.txt`,
   `TGAA1-3DS-English-JPvoice-v1.9v-xdelta.zip` and `TGAA2-3DS-English-JPvoice-v1.9v-xdelta.zip`.
-- **Unchanged, so they keep their old names:** both DLC CIAs, both `-Base-enbanner.xdelta`
-  files and `TGAA2-SevenWheelLock-LayeredFS-v1.9r.zip`. `HASHES_v1.9v.txt` covers both games.
+- **Unchanged, so they keep their old names:** both DLC CIAs and both `-Base-enbanner.xdelta`
+  files. `TGAA2-SevenWheelLock-LayeredFS-v1.9r.zip` keeps its name too, with the same patch files,
+  but its readme was corrected on 23 December 2026. `HASHES_v1.9v.txt` covers both games.
 
 You need a 3DS that can install CIAs, or Azahar/Citra. No QR codes.
 
@@ -81,10 +82,11 @@ AES keys of its own to read it. A console reads either form. Install one or the 
 inside the xdelta zips, there so you can read the commands and the hashes without downloading
 the zip first.
 
-**Optional, second game only:** `TGAA2-SevenWheelLock-LayeredFS-v1.9r.zip` (still the v1.9r file) on the release page is the
+**Optional, second game only:** `TGAA2-SevenWheelLock-LayeredFS-v1.9r.zip` (the v1.9r files, with a corrected readme) on the release page is the
 seven-wheel lock change from v1.9r as loose files for Luma3DS or Azahar, for anyone who wants just
-that, or who is building another language. You don't need it with the update from v1.9r on. It has only
-been tried in Azahar so far, and its readme says what it fits. The notes for porting it to another
+that, or who is building another language. You don't need it with the update from v1.9r on. **On a 3DS,
+install the update instead:** I expect Luma to skip part of the add-on over an English update. The add-on
+has only been tried in Azahar so far, and its readme says what it fits. The notes for porting it to another
 language are in `LOCK_PATCH_NOTES.md` in this repository.
 
 **If you're using the xdelta zips**, the patches apply to the files Batch CIA 3DS Decryptor
@@ -228,9 +230,11 @@ chapters of both are the least tested thing here. The English voice lines added 
 second game's last two episodes in v1.9 were checked against the recordings offline, not
 heard in-game, and the "shing" sound mixed back under the English shouts in v1.9n hasn't been
 heard on a 3DS yet. The English manual added in v1.9o, with its pictures retaken in v1.9q, hasn't been opened
-from the update on a 3DS either. Nothing in v1.9p to v1.9v has been tried on a 3DS; what I could look at, I looked at on the Azahar
+from the update on a 3DS either. From v1.9p to v1.9v, the only thing confirmed on a 3DS is
+the first game's Jezaille dialogue and Jezaille's Report, which a tester said display properly after
+updating. The rest hasn't been tried on one; what I could look at, I looked at on the Azahar
 emulator, and the v1.9s base patch only on the Azahar desktop app. I saw most of the v1.9u conversation pages
-in the emulator, but not the Episode 1 page from the photo or a few copies that only show in a rarely reached
+in the emulator, but not the Episode 1 page from the photo (the tester has since said it displays properly) or a few copies that only show in a rarely reached
 state. For v1.9v I saw one page on screen in the emulator, the first game's Jezaille's Report, page 3 of 3,
 cut off in 3.4.4 and whole in 3.4.5. I haven't seen the other four re-laid report pages (the contract, the case summary
 and the trial summary in the first game, the coroner's form in the second), the second game's 1.0.33 update or the
@@ -276,16 +280,17 @@ translated with Claude's help, checked against a second model and against Capcom
 spelling of every name; and where that Japanese sat over artwork, the covered part of the
 art was filled in with an image inpainting model (LaMa). The two Episode 1 pictures redrawn in v1.9p were made with an image generator
 and finished by me. No generated audio ships.
-`tools/` is there so you can check all of it rather than take it from me.
+`tools/` is there so you can check the work rather than take it from me.
 
 *The Great Ace Attorney* and *Chronicles* are © Capcom.
 
 ## Licence
 
 **GPL-3.0-or-later** ([`LICENSE`](LICENSE)), inherited from senyarom's project, which is
-licensed the same way and whose modules 89 of these scripts import directly. The
-corresponding source for every build on the releases page is in [`tools/`](tools/). It's
-research code rather than a polished toolkit and it ships with no game data.
+licensed the same way and whose modules 92 of these scripts import directly. The
+main scripts I used to make the builds on the releases page are in [`tools/`](tools/).
+Some one-off build scripts aren't there; [`tools/README.md`](tools/README.md) says
+what's missing. It's research code rather than a polished toolkit and it ships with no game data.
 
 The GPL covers this project's own work. It doesn't cover Capcom's content, which isn't
 mine to license.

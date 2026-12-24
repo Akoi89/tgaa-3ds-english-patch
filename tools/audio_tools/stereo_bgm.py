@@ -34,6 +34,9 @@ arrangement (the extra EN length is reverb tail after the loop).
     python stereo_bgm.py <jp_dir> <out_dir> <track> [<track>...]
 """
 import os, re, struct, subprocess, sys
+import sys as _sys
+_sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import steamroot
 
 import numpy as np
 
@@ -42,8 +45,8 @@ sys.path.insert(0, HERE)
 import dsp
 
 FF = os.environ.get('FFMPEG', 'ffmpeg')   # set FFMPEG if it is not on PATH
-# Chronicles PC install: point TGAAC_STEAM at .../nativeDX11x64
-STEAM = os.path.join(os.environ.get('TGAAC_STEAM', ''), 'sound', 'stream', 'bgm', 'wav')
+# TGAAC_STEAM: the Chronicles PC install folder, or its nativeDX11x64 folder
+STEAM = os.path.join(steamroot.native(), 'sound', 'stream', 'bgm', 'wav')
 MAX_GAIN = 2.0
 
 

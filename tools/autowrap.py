@@ -330,6 +330,12 @@ def rewrap_entry(entry_text, label='', max_lines=None, fix_width=True,
             out.extend(gtokens)
             continue
 
+        # fix_width=False: only a page with too MANY lines is touched; a page
+        # that merely runs wide stays exactly as it was.
+        if not fix_width and len(raw_lines) <= max_lines:
+            out.extend(gtokens)
+            continue
+
         wrapped = _wrap_words(unit_text, max_w, max_lines)
         if wrapped is not None:
             lines = wrapped
@@ -375,6 +381,13 @@ def rewrap_entry(entry_text, label='', max_lines=None, fix_width=True,
                 if page_of_line[n] != page_of_line[n-1] \
                         and lines[n][0] not in safe_page_start:
                     page_of_line[n] = page_of_line[n-1]
+            # Folding must not push a page past the box. If it did, the page
+            # cannot be laid out safely: report it, leave the text alone.
+            if any(page_of_line.count(pg) > max_lines
+                   for pg in set(page_of_line)):
+                overfull.append(' '.join(unit_text))
+                out.extend(gtokens)
+                continue
 
         line_start = {ln[0]: n for n, ln in enumerate(lines)}
 

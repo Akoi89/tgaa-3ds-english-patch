@@ -12,8 +12,8 @@ needs, plus the evidence for the claim that no English "Take that" exists:
                        is a plain Ogg Vorbis stream, renamed)
   reference/hms_lines/ the same for Hosonaga
 
-Set TGAAC_STEAM to the Chronicles install directory (the one containing
-nativeDX11x64) if it is not the copy inside this project.
+Set TGAAC_STEAM to the Chronicles install directory (or its
+nativeDX11x64 folder) if it is not the copy inside this project.
 
     python extract_reference.py
 """
@@ -24,12 +24,14 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..'))
 sys.path.insert(0, HERE)
+sys.path.insert(0, ROOT)
+import steamroot
 
 import msadpcm
 
-STEAM = os.environ.get('TGAAC_STEAM') or os.path.join(ROOT, 'TGAAC Steam')
-SE = os.path.join(STEAM, 'nativeDX11x64', 'sound', 'se')
-VOICE = os.path.join(STEAM, 'nativeDX11x64', 'sound', 'stream', 'voice', 'wav')
+STEAM = steamroot.native() or os.path.join(ROOT, 'TGAAC Steam', 'nativeDX11x64')
+SE = os.path.join(STEAM, 'sound', 'se')
+VOICE = os.path.join(STEAM, 'sound', 'stream', 'voice', 'wav')
 OUT = os.path.join(HERE, 'reference')
 
 # The two characters that need a "Take that", and every English shout they have.

@@ -1,11 +1,14 @@
 # -*- coding: utf-8 -*-
 """Enumerate the 3DS shout voice entries and check Chronicles coverage."""
 import os, sys, re, glob
+import sys as _sys
+_sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import steamroot
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'arc_tools'))
 from arc import entries
 
 ROOT = 'basegame/rom'
-STEAM = os.path.join(os.environ.get('TGAAC_STEAM', ''), 'sound', 'se')
+STEAM = os.path.join(steamroot.native(), 'sound', 'se')
 SEP = chr(92)
 
 found = {}

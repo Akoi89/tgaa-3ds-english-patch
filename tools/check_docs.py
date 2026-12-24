@@ -33,16 +33,21 @@ ROOT = os.environ.get('TGAA_ROOT', os.path.dirname(os.path.dirname(
     os.path.abspath(__file__))))
 BUILDS = os.environ.get('TGAA_BUILDS', os.path.join(ROOT, 'Final', '_new'))
 REPO = os.environ.get('TGAA_REPO', 'Akoi89/tgaa-3ds-english-patch')
-DOCS = [os.path.join(ROOT, 'public_repo', 'README.md'),
+# The working tree keeps the repo in ROOT/public_repo; a plain clone of the repo
+# has README.md and DETAILS.md directly in ROOT (this file is then ROOT/tools).
+REPO_DIR = os.path.join(ROOT, 'public_repo')
+if not os.path.isdir(REPO_DIR):
+    REPO_DIR = ROOT
+DOCS = [os.path.join(REPO_DIR, 'README.md'),
         # DETAILS.md took the per-file tables from README.md on 2026-09-07; without it the
         # two README-v1.6.txt release assets read as undocumented.
-        os.path.join(ROOT, 'public_repo', 'DETAILS.md'),
+        os.path.join(REPO_DIR, 'DETAILS.md'),
         os.path.join(ROOT, 'CONTINUE_HERE.md'),
         # The Reddit drafts are gitignored, but they name CIAs and are aimed
         # at a public audience, so they go stale exactly like the README did
         # -- one shipped a filename that had been deleted two builds earlier.
-        os.path.join(ROOT, 'public_repo', 'reddit_post.md'),
-        os.path.join(ROOT, 'public_repo', 'reddit_post_3dspiracy.md')]
+        os.path.join(REPO_DIR, 'reddit_post.md'),
+        os.path.join(REPO_DIR, 'reddit_post_3dspiracy.md')]
 
 CIA = re.compile(r'[A-Za-z0-9_.-]+\.cia')
 # A doc may legitimately discuss superseded builds -- CONTINUE_HERE.md carries a
@@ -120,6 +125,14 @@ def main():
                     help='also read the live release body (needs gh)')
     a = ap.parse_args()
 
+    # A check that read nothing proves nothing. README.md is the one doc that
+    # must exist; the rest (CONTINUE_HERE, the drafts) are working-tree extras.
+    if not os.path.exists(DOCS[0]):
+        print('  FAIL: %s not found, so no doc was read. Run this from the '
+              'working tree, or set TGAA_ROOT to the folder that holds the repo.'
+              % DOCS[0])
+        return 1
+
     built = current()
     print('  builds in %s' % os.path.relpath(BUILDS, ROOT))
     for n in sorted(built):
@@ -129,12 +142,24 @@ def main():
     if a.release:
         assets, body = released()
         if assets is None:
-            print('  WARNING: could not read the release; skipping that check')
-        else:
-            print('  release %s: %d asset(s)' % (release_tag(), len(assets)))
+            print('  FAIL: --release was asked for but the release could not be '
+                  'read (is gh installed and signed in?), so that comparison did not run.')
+            return 1
+        print('  release %s: %d asset(s)' % (release_tag(), len(assets)))
+        if not assets:
+            print('  FAIL: the release has no assets, so there is nothing to compare.')
+            return 1
+
+    if not built and not assets:
+        print('  FAIL: no CIA found under %s or Final\\_CURRENT, and no release '
+              'was read (use --release), so there is nothing to compare the '
+              'docs against. Set TGAA_BUILDS if the builds live elsewhere.'
+              % os.path.relpath(BUILDS, ROOT))
+        return 1
 
     valid = set(built) | (assets or set())
     bad = 0
+    compared = 0
 
     sources = [(p, open(p, encoding='utf-8').read()) for p in DOCS
                if os.path.exists(p)]
@@ -144,8 +169,12 @@ def main():
     for path, text in sources:
         names = sorted(set(CIA.findall(strip_hist(text))) - ALLOW)
         stale = [n for n in names if n not in valid]
+        compared += len(names)
         label = path if path.startswith('<') else os.path.relpath(path, ROOT)
         print('\n  %s : %d CIA name(s), %d stale' % (label, len(names), len(stale)))
+        if path == DOCS[0] and not names:
+            print('     FAIL  README names no CIA, so it was not checked')
+            bad += 1
         for n in stale:
             print('     STALE  %s' % n)
             bad += 1
@@ -155,7 +184,7 @@ def main():
     # the README honestly documents a real asset -- while the combination hands
     # testers new base + old DLC. That is the live defect this whole gate exists
     # for, and name-matching alone cannot see it.
-    if assets:
+    if a.release:
         part = re.compile(r'(TGAA[12]-(?:base|DLC))-(\d+)\.(\d+)\.(\d+)(-[A-Za-z0-9-]+)?\.cia')
         def key(n):
             m = part.match(n)
@@ -168,12 +197,20 @@ def main():
             k = key(n)
             if k and ver(n) > ver(shipped.get(k, n)) or (k and k not in shipped):
                 shipped[k] = n
+        pairs = 0
         for n in sorted(built):
             k = key(n)
-            if k and k in shipped and ver(n) > ver(shipped[k]):
-                print('     SUPERSEDED  release serves %s but %s is built'
-                      % (shipped[k], n))
-                bad += 1
+            if k and k in shipped:
+                pairs += 1
+                if ver(n) > ver(shipped[k]):
+                    print('     SUPERSEDED  release serves %s but %s is built'
+                          % (shipped[k], n))
+                    bad += 1
+        if not pairs:
+            print('     FAIL  %s, so the older-build check did not run'
+                  % ('the release has no versioned CIA to compare' if not shipped
+                     else 'no built CIA matches a versioned CIA in the release'))
+            bad += 1
 
     # the other direction: something shipped that no doc tells anyone about
     if assets:
@@ -183,6 +220,9 @@ def main():
             print('     UNDOCUMENTED (attached to the release, named in no doc)  %s' % n)
             bad += 1
 
+    if not bad and not compared:
+        print('\n  FAIL: no CIA name was found in any doc, so nothing was compared.')
+        return 1
     print('\n  %s' % ('FAIL: %d problem(s)' % bad if bad else 'PASS'))
     return 1 if bad else 0
 

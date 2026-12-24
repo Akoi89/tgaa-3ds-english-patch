@@ -6,8 +6,8 @@ This repository is licensed GPL-3.0-or-later. See LICENSE.
 That is not a choice made freely -- it is inherited, and correctly so. The
 upstream project this builds on is GPL-3.0-or-later, and the scripts in tools/
 import its modules directly. Works derived from it carry the same terms, which
-means the corresponding source for everything in the releases is published in
-tools/. The same licence that lets this project exist requires it to pass that
+means the source for this project's changes belongs in tools/. It isn't complete
+yet; tools/README.md lists what is missing. The same licence that lets this project exist requires it to pass that
 freedom on.
 
 The GPL covers this project's own work: the scripts, and the modifications they
