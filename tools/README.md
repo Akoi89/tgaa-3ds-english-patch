@@ -4,7 +4,7 @@ This is the source for the changes layered on top of
 [senyarom/tgaa2-en-patch](https://github.com/senyarom/tgaa2-en-patch) to produce the
 builds on this repository's [releases page](../../../releases).
 
-senyarom's project is **GPL-3.0-or-later**, and 92 of the scripts here import their
+senyarom's project is **GPL-3.0-or-later**, and 147 of the scripts here import their
 `dgs2tool` modules directly. These are derivative works, so they carry the same licence.
 See [`../LICENSE`](../LICENSE). Publishing them is the licence working as intended, not a
 favour: the same terms that let this project exist require it to pass the freedom on.
@@ -28,9 +28,11 @@ It is not a complete rebuild kit. Some steps are not here:
   `.code`. Both are Capcom's data with changes, so they are not included.
   `lock_patch/` holds the scripts that generate the code patch (they need
   `keystone-engine` and `capstone`), and `LOCK_PATCH_NOTES.md` in the project describes the camera edit.
-- The scripts that unpacked and rebuilt the HOME menu manual, and most of the one-off scripts
-  that applied a single version's text and picture fixes and packed that release, aren't here
-  either.
+- Some of the one-off scripts that built a single version are gone, including the ones that
+  packed the versions before v1.8a. The ones I still have are in `release_builds/`, and its
+  README lists what's missing.
+- A few tables of game text and the edited pages of the HOME menu manual, because they're mostly
+  Capcom's words. The READMEs in `release_builds/` and `home_manual/` say which scripts need them.
 
 What is here is the main tooling, and most scripts have only been run on the machine they
 were written on. Several were written for one build and still carry that build's file names.
@@ -66,6 +68,9 @@ Most paths come from environment variables. Set what a given script needs:
 | `BANNER_ART`, `BANNER_OUT`, `SWEEP_OUT` | input and output folders for specific scripts |
 | `TGAA_ROOT` | the project folder these scripts were written against |
 | `MODELS_ROOT` | the folder holding downloaded ML models (the LaMa inpainting weights) |
+| `TGAA_WORK` | the scratch folder the scripts in `release_builds/` read and write |
+| `TGAA_MANUAL_OUT` | optional: the work folder for the build scripts in `home_manual/` |
+| `MAKEROM` | the makerom v0.16 binary (`home_manual/` only) |
 | `TGAA_NAS` | the NAS destination folder used by `jpvoice/stage_and_nas.py` |
 | `TGAA_QUALITY_TREE` | the folder holding the first game's pre-edit build tree, whose Episode 2 opening timing the Japanese-voice edition keeps (`jpvoice/build_jpvoice.py`, first game's update only) |
 | `JPVOICE_OUT_ROOT` | optional: a scratch output folder for `jpvoice/build_jpvoice.py`, so a fix can be proven without overwriting the real outputs |
@@ -79,6 +84,8 @@ Most paths come from environment variables. Set what a given script needs:
 | `font_investigation/` | glyph advance measurement, caption fitting, and the review-page builder |
 | `cover_build/` | rebuilding the DLC magazine covers from the official Chronicles banners |
 | `lock_patch/` | the generators for the seven-wheel lock code patch (see the list above of what is missing) |
+| `home_manual/` | unpacking, editing and rebuilding the manual that opens from the HOME menu |
+| `release_builds/` | the one-off scripts that built individual versions, one folder per version |
 | `tgaa2/` | second-game specific text work, including the DLC banners |
 | `video_inject/` | subtitling and re-encoding the commentary videos to Capcom's container spec |
 | `azrig/` | the emulator driving rig: screen capture, input, and a per-process audio meter used to measure what actually reaches the speaker |

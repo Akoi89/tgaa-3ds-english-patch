@@ -287,9 +287,9 @@ and finished by me. No generated audio ships.
 ## Licence
 
 **GPL-3.0-or-later** ([`LICENSE`](LICENSE)), inherited from senyarom's project, which is
-licensed the same way and whose modules 92 of these scripts import directly. The
-main scripts I used to make the builds on the releases page are in [`tools/`](tools/).
-Some one-off build scripts aren't there; [`tools/README.md`](tools/README.md) says
+licensed the same way and whose modules 147 of these scripts import directly. The
+scripts I used to make the builds on the releases page are in [`tools/`](tools/). A few
+of the one-off ones are lost; [`tools/README.md`](tools/README.md) says
 what's missing. It's research code rather than a polished toolkit and it ships with no game data.
 
 The GPL covers this project's own work. It doesn't cover Capcom's content, which isn't
