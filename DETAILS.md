@@ -121,30 +121,32 @@ install.
 
 ## What this adds on top of senyarom's patch
 
-**What is theirs:** the layout pipeline, the font handling, and the carry of Capcom's
-official *script* onto the Japanese 3DS builds. That is the foundation, and it is the hard
-part of the problem. Nothing here replaces any of it.
+**What is theirs:** the layout pipeline, the font handling, the carry of Capcom's official
+*script* onto the Japanese 3DS builds, and the English text of the DLC stories in both games.
+That is the foundation, and it is the hard part of the problem. Everything here is built on it.
 
 **What is here:** senyarom's patch brings Capcom's text across. This brings across the
 rest of what Capcom made, the parts that are not text at all: the English voice acting,
-the videos, and the art. On top of that, the DLC that nothing had ever translated, and the
-layout bugs that only turn up by playing.
+the videos, and the art. On top of that, English for parts of the DLC that were still in
+Japanese, and the layout bugs that only turn up by playing.
 
-### 1. The DLC, which no English release had ever covered
+### 1. The DLC
 
-Every previous effort stops at the base games. Scarlet Study's translation and senyarom's
-patch both leave the DLC in Japanese. Even the mod that ports the 3DS DLC across to the
-Steam release says in its own readme that the mini-cases are untranslated, and that no
-text will be displayed during them at all.
+I wrote here that senyarom's patch leaves the DLC in Japanese. That was wrong. Their patch had
+both games' DLC stories in English before my first release, and mine is built on it. The first game's
+eight short stories are in Capcom's text, which they carried across. The first game's Special
+Issue and the second game's two mini-episodes were translated from the Japanese for their
+project. I changed small things, mostly names, terms and line breaks.
 
-So this is the part that did not exist anywhere before:
+What their DLC still had in Japanese was the playable sample, the pictures, the videos, the
+sounds and the menu text of issues 9 to 13. The table is what I added, apart from its first row:
 
 | | |
 |---|---|
-| **2** | mini-episodes in the second game, fully translated and playable |
+| **2** | mini-episodes in the second game, playable in the translation from senyarom's project, with small changes of mine |
 | **46** | gallery voice clips in the first game's DLC, in Capcom's English rather than Japanese |
 | **34** | shouts in those mini-episodes, which had been speaking Japanese over English text |
-| **11** | commentary videos in the first game's DLC, subtitled and re-encoded to Capcom's own container spec |
+| **11** | commentary videos in the first game's DLC, with English subtitles (transcripts by Google's Gemini that Claude timed, corrected and often reworded) and re-encoded to Capcom's own container spec |
 | **14** | magazine covers in the first game's DLC: 9 rebuilt from the official *Chronicles* banner art, 5 relabelled so you can tell the empty issues from the playable one |
 | **3** | DLC banners and the icon labels redrawn; the two story banners re-titled on artwork adapted from Capcom's (v1.4) |
 | **4** | event pictures in the second game's DLC that were still Japanese: the opening "work of fiction" card and a handwritten score sheet in three views, re-typeset in English at the photograph's own angle and focus (v1.4); the score sheet's paper cleaned of a dark band and leftover brush specks (v1.7) |
@@ -152,18 +154,19 @@ So this is the part that did not exist anywhere before:
 | **29** | of those Picture Book pages where the commentary sits on a see-through panel over the artwork, redone so the artwork under and around the panel is Capcom's own rather than a blurred repaint (v1.8, see below) |
 | **1** | DLC list icon sheet redrawn from Capcom's Japanese plate, because the earlier English sheet cut off the bottom of all 18 icons; the Episode 0 cover and the five empty-issue covers got a cleaner fill behind their titles (v1.7) |
 
-**The playable sample was translated by hand.** The first game's DLC magazine carries a
-playable demo as issue No. 13: Episode 1's opening, the Court Record tutorial and a
+**The playable sample is in English.** The first game's DLC magazine carries it
+as issue No. 13: Episode 1's opening, the Court Record tutorial and a
 cross-examination, around **11,300 characters across five script files**. No patch had
-translated it. It was done from the Japanese by hand for this release, and it is the one
-part of this project that is an original translation rather than a port of Capcom's work.
+translated it before. It was not translated by hand, as this page used to say. Its
+English was mostly a draft by Google's Gemini that Claude checked and corrected.
 Issues 9 to 12 turned out to be empty stubs that open and immediately exit, so their
 covers are now labelled as such and No. 13 is labelled as the playable one.
 
-**The Picture Book, theme titles and Editor's Notes are new translations too (v1.7).** Their
+**The Picture Book, theme titles and Editor's Notes are new translations (v1.7).** Their
 buttons used to throw you back to the title, so nobody had seen them in English; once they
-opened, every page turned out to be a Japanese image. *Chronicles* has no Picture Book, so
-there was nothing of Capcom's to port. The English was translated from the Japanese with
+opened, every page turned out to be a Japanese image. *Chronicles* does have
+Capcom's English for the 66 commentary pages, in its art gallery, and I missed it when I made
+mine. The English here was translated from the Japanese with
 Claude's help, reviewed against a second model, and every character name checked against
 Capcom's spelling. The commentary is set in one condensed sans serif, the handwritten notes
 in a handwriting face, the theme titles in the serif of the Japanese titles. On the 29
@@ -196,11 +199,10 @@ in the update's code, nothing else. Capcom's Japanese update has the same code i
 area, so the check itself is Capcom's; as far as I can tell it only trips when the DLC
 runs without Nintendo's servers behind it.
 
-**And where Capcom localised a piece of the DLC, this matches Capcom word for word.** One
-scene exists in *Chronicles* as official English, which makes an exact check possible:
-comparing box by box, **140 of 190 are byte-identical**, and every remaining difference is
-either a line wrapped to fit the narrower 3DS box or a curly quote the 3DS font does not
-carry. Not a paraphrase of the official text. The official text.
+**And the first game's eight short stories are in Capcom's text.** All eight exist in
+*Chronicles* as official English, and senyarom carried them across. I compared every word with
+Capcom's, about 17,000 of them: they're the same apart from two shortened place headings and
+one word.
 
 ### 2. English voices, in both base games as well as the DLC
 
@@ -595,7 +597,7 @@ The fuller wording of each release. RELEASE_NOTES.md keeps one short line per ve
 - v1.3: the v1.2 fix carried to the second game and its DLC; over-long evidence pop-ups shortened.
 - v1.2: first-game cross-examination statements no longer run into the box edge; typos fixed.
 - v1.1: Capcom's real logos, evidence card names, deduction plates and ending card; real version numbers; spellings.
-- v1.0: first public release: Capcom's English text on both games and their DLC over senyarom's patch, plus English DLC voice clips, subtitled commentary videos, magazine covers, refitted captions and readable second-game menus.
+- v1.0: first public release, built on senyarom's patch and its English text for both games and their DLC, plus English DLC voice clips, subtitled commentary videos, magazine covers, refitted captions and readable second-game menus.
 
 ---
 

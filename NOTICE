@@ -33,9 +33,11 @@ licensed GPL-3.0-or-later:
 
 That project ports Capcom's official English text onto the Japanese 3DS builds,
 with the layout pipeline and font handling that make it possible. Everything
-here sits on top of it. Where Capcom localised the DLC, the text in these
-builds IS senyarom's carry of Capcom's English, word for word -- verified by
-comparing against the Chronicles release directly.
+here sits on top of it. The first game's eight DLC short stories are senyarom's
+carry of Capcom's English, checked by comparing against the Chronicles release
+directly. The English of that DLC's Special Issue and of the second game's two
+mini-episodes was translated from the Japanese for senyarom's project, with
+small changes made here.
 
 Scarlet Study's earlier fan translation made the first playable English 3DS
 build and was used as a reference point throughout:

@@ -1,8 +1,8 @@
 # Release Notes
 
 This project brings Capcom's official English text, voices and art from the Chronicles
-release onto the Japanese 3DS versions of The Great Ace Attorney 1 and 2, including both
-games' DLC. It builds on senyarom's earlier fan patch and ships an installable update and
+release onto the Japanese 3DS versions of The Great Ace Attorney 1 and 2, with the DLC of
+both games in English too. It builds on senyarom's earlier fan patch and ships an installable update and
 DLC for each game, plus optional xdelta patch zips for your own dumps.
 
 ## What this build fixes
@@ -67,7 +67,7 @@ DLC for each game, plus optional xdelta patch zips for your own dumps.
 - v1.3: cross-examination fix carried to the second game and DLC; long evidence pop-ups shortened.
 - v1.2: first-game cross-examination statements fit the box; typos fixed.
 - v1.1: Capcom's real logos, evidence card names, deduction plates and ending card; real version numbers.
-- v1.0: first public release: Capcom's English text on both games and DLC over senyarom's patch, with DLC voice clips and commentary videos.
+- v1.0: first public release, built on senyarom's patch and its English text for both games and their DLC, with DLC voice clips and commentary videos.
 
 ## Known problems
 
@@ -95,6 +95,6 @@ The install steps are in the README. The release page also has an optional secon
 
 ## Credits
 
-senyarom's layout pipeline, font handling and port of Capcom's script onto the 3DS builds are what this patch starts from, building on Scarlet Study and Fan Translators International's earlier English builds. The English manual is Scarlet Study's, with the text revised for this patch. The logos, evidence cards, shout lettering and voices are Capcom's, from Chronicles, apart from two first-game evidence pictures I redrew for this patch (an image generator, finished by me). Full credits are in the README.
+senyarom's layout pipeline, font handling, port of Capcom's script onto the 3DS builds and English text for the DLC stories of both games are what this patch starts from, building on Scarlet Study and Fan Translators International's earlier English builds. The English manual is Scarlet Study's, with the text revised for this patch. The logos, evidence cards, shout lettering and voices are Capcom's, from Chronicles, apart from two first-game evidence pictures I redrew for this patch (an image generator, finished by me). Full credits are in the README.
 
 The Great Ace Attorney and Chronicles are (c) Capcom.

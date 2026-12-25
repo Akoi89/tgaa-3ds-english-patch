@@ -1,7 +1,7 @@
 # The Great Ace Attorney 1 & 2: 3DS English patch
 
 **Capcom's official English text, voices and art from *The Great Ace Attorney Chronicles*,
-carried onto the Japanese 3DS releases, DLC included.**
+carried onto the Japanese 3DS releases, with the DLC in English too.**
 
 Neither *Dai Gyakuten Saiban* (2015) nor *Resolve* (2017) got an English 3DS release.
 Capcom localized both for *Chronicles* in 2021 on PC and console but never brought that
@@ -9,8 +9,8 @@ text back to the handheld. **[senyarom/tgaa2-en-patch](https://github.com/senyar
 brought that text to the 3DS builds first, with a real layout pipeline rather than
 hand-edited scripts, and this patch starts from it.
 
-This builds on it and adds Capcom's English voice acting, the videos and the art, the DLC
-that nothing had ever translated, and a lot of layout work of its own. You don't need
+This builds on it and adds Capcom's English voice acting, the videos and the art, plus English for
+parts of the DLC that were still in Japanese, and a lot of layout work of its own. You don't need
 senyarom's release installed first, these builds supersede it.
 
 Every figure in [DETAILS.md](DETAILS.md) is reproducible. The audio counts come from
@@ -163,9 +163,9 @@ covered in [DETAILS.md](DETAILS.md). Install one edition or the other, not both.
 ## What's in it
 
 Capcom's English shouts and story voices in both games, the cutscenes and the episode
-narration, where before this both games shouted Japanese over English text. Both of the
-second game's mini-episodes and the first game's DLC magazine, including the playable demo
-it carries, which was translated from the Japanese by hand, and its Picture Book, theme
+narration, where before this both games shouted Japanese over English text. The DLC
+stories of both games, which come from senyarom's patch with small changes of mine, plus the
+first game's playable sample and its DLC magazine's Picture Book, theme
 titles and Editor's Notes, which open now and are in English. Capcom's own title logos,
 evidence cards and shout lettering in place of the fan-drawn art. And a lot of layout work:
 dialogue re-broken at corrected font metrics, captions rewritten to fit, glyph advances
@@ -252,7 +252,10 @@ the files.
 
 **senyarom**: **[senyarom/tgaa2-en-patch](https://github.com/senyarom/tgaa2-en-patch)**.
 Their layout pipeline, their font handling and their port of Capcom's script onto the 3DS
-builds are what this patch starts from.
+builds are what this patch starts from. So is their DLC for both games. They brought Capcom's
+text to the first game's eight short stories, and the first game's Special Issue and the second
+game's two mini-episodes were translated from the Japanese for their project. I changed small
+things, mostly names, terms and line breaks.
 
 **Scarlet Study / Fan Translators International**, as senyarom's README credits them, are
 further back down the same chain, and not just as a reference point. They made the first
@@ -273,12 +276,15 @@ The three banners in
 the second game's DLC are adapted from Capcom's own artwork.
 
 The tooling was written with LLM assistance (Claude, through Claude Code). That's stated
-here rather than buried. Most of what ships is Capcom's own files and senyarom's carry of
-their script. Two things in the first game's DLC aren't, because Capcom never made them in
-English: the Picture Book commentary, sketch notes, theme titles and Editor's Notes were
+here rather than buried. Most of what ships is Capcom's own files, senyarom's carry of
+their script and the DLC translation from senyarom's project. Some of the English in the first
+game's DLC is neither. The Picture Book commentary, sketch notes, theme titles and Editor's Notes were
 translated with Claude's help, checked against a second model and against Capcom's
 spelling of every name; and where that Japanese sat over artwork, the covered part of the
-art was filled in with an image inpainting model (LaMa). The two Episode 1 pictures redrawn in v1.9p were made with an image generator
+art was filled in with an image inpainting model (LaMa). The playable sample
+was mostly a draft by Google's Gemini that Claude checked and corrected, and the subtitles in
+the DLC videos started as English transcripts by Gemini that Claude timed, corrected and
+often reworded. The two Episode 1 pictures redrawn in v1.9p were made with an image generator
 and finished by me. No generated audio ships.
 `tools/` is there so you can check the work rather than take it from me.
 
