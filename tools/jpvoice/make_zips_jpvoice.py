@@ -168,16 +168,22 @@ https://github.com/Akoi89/tgaa-3ds-english-patch/issues/1
 
 CREDIT
 
-The English text and art are Capcom's, from The Great Ace Attorney Chronicles;
-the voices are Capcom's Japanese cast. senyarom's patch did the hard part of
-carrying Capcom's script onto the 3DS builds. Scarlet Study made the first
-playable English 3DS builds years earlier; senyarom's importer builds on them,
-so their work sits underneath this patch too. Tools and scripts are GPL-3.0 on the GitHub page. If you want Capcom's
+The English text and much of the art are Capcom's, from The Great Ace Attorney
+Chronicles; the voices are Capcom's Japanese cast.
+Scarlet Study / Fan Translators International made the first playable English
+3DS builds, years before this one, with the font, rendering and reverse
+engineering work behind them. Their builds sit underneath this patch, and the
+English manual is theirs, revised here.
+The port of Capcom's script onto the 3DS and the DLC story text this patch
+started from are from senyarom's project
+(https://github.com/senyarom/tgaa2-en-patch).
+Tools and scripts are GPL-3.0 on the GitHub page. If you want Capcom's
 translation properly, buy The Great Ace Attorney Chronicles.
 
 The tooling behind this patch was written with LLM assistance (Claude, through
 Claude Code), and so was some of the first game's DLC text that Capcom never
-made in English. The full statement, including what was generated and what was
+made in English, such as the video subtitles, which began as Gemini transcripts.
+The full statement, including what was generated and what was
 not, is in the README on the GitHub page. No generated audio ships, and every
 voice in this edition is Capcom's own Japanese recording.
 """

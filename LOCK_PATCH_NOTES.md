@@ -14,7 +14,7 @@ TGAA2 is title id `00040000001AE200`. The update's TMD id, `0004000E001AE200`, i
 * Virtual address = file offset + `0x100000`. Example: the new code sits at VA `0x569f80`, file `0x469f80`.
 * From the exheader: text VA `0x100000`, size `0x46a000`; read-only data starts at `0x56a000`. The text segment therefore ends at file `0x469fff`.
 * The patch adds code without growing the file. Text ends in a run of zero padding, 193 bytes from `0x469f3f` to `0x469fff` in the unpatched file. The new routine uses 20 of them, starting at `0x469f80`. No aligned 32-bit word in the unpatched file points into that run (I checked), and from my notes the only branch to it is the one I added.
-* Unpatched `.code`: sha256 `0c3c6ad7ba39eecaa4b1a088710dde917c05652608f07ff403f6d1c275813f83`. Patched: `418c4e10904e4b04762e66ac5fd0be77f80eaf0da5d8762c8ababd973bf6974f`. The unpatched file is byte-identical to the official English v2.3.3 `.code`, so nothing in it comes from my own earlier code changes.
+* Unpatched `.code`: sha256 `0c3c6ad7ba39eecaa4b1a088710dde917c05652608f07ff403f6d1c275813f83`. Patched: `418c4e10904e4b04762e66ac5fd0be77f80eaf0da5d8762c8ababd973bf6974f`. The unpatched file is byte-identical to the one in senyarom's English patch 2.3.3, so nothing in it comes from my own earlier code changes.
 
 ## 2. What the lock is made of
 
@@ -109,7 +109,7 @@ The patch fits only a `.code` with the exact original bytes at the 40 sites. I c
 | `.code` | result |
 |---|---|
 | my v1.9q English build | 40 of 40 records fit |
-| official English v2.3.3 | 40 of 40 (identical file); re-checked for this document |
+| senyarom's English patch 2.3.3 | 40 of 40 (identical file); re-checked for this document |
 | Japanese base 1.0, after BLZ decompression | 40 of 40 (from my notes, not re-checked) |
 | the file labelled Japanese v2.3.3 (update) in my sources | 1 of 40; a different layout, do not apply (from my notes, not re-checked) |
 
@@ -119,7 +119,7 @@ I could not tell which of the two Japanese executables a real Japanese cartridge
 
 **Luma, on a console.** I haven't tried it. I had the Luma3DS loader source (version 13.4) read for me and this is what it says, so treat it as a second-hand reading until someone tests it. `code.ips` goes at `luma\titles\00040000001AE200\code.ips`: the base id again, with no `exefs` folder. Offsets count from the first byte of the decompressed code, and "Enable game patching" has to be on in Luma's config. The romfs file goes under `luma\titles\00040000001AE200\romfs\scene\lock\lock.lcm`. Luma tries the SD card path before the game's own file, so replacing a file the base game already has (`lock.lcm` is one) should work. A file the game's romfs does not have is a different matter: a game that parses the romfs tables itself would not see it.
 
-**Correction, 23 December 2026:** the part above about the romfs file looks wrong for my English updates (checked in 3.4.5 and 1.0.33), Scarlet Study's, and the older English builds. Their program file replaces the first instruction of the game's file-open function (at `0x10A85C` in the first game, `0x10B140` in the second) with a jump to their own code. Luma finds that function by a pattern inside it and then walks back to the nearest `push`. That `push` is gone, so it stops one function early (`0x10A7D0` and `0x10B0C4`) and never hooks file opening. `code.ips` still applies, the romfs files don't. The Japanese 1.0 program file still has the `push`, so the hook should be right there. This comes from the program files, Luma's source and a simulated run of the function, not from a console. If you are building your own update, keeping the original `push` and putting the jump one instruction later should let Luma find the function, but your code then has to allow for the registers already being on the stack. I haven't built or tested that.
+**Correction, 23 December 2026:** the part above about the romfs file looks wrong for my English updates (checked in 3.4.5 and 1.0.33), Scarlet Study's, and the older English builds. Their program file replaces the first instruction of the game's file-open function (at `0x10A85C` in the first game, `0x10B140` in the second) with a jump to their own code. Luma finds that function by a pattern inside it and then walks back to the nearest `push`. That `push` is gone, so it stops one function early (`0x10A7D0` and `0x10B0C4`) and never hooks file opening. `code.ips` still applies, the romfs files don't. The Japanese 1.0 program file still has the `push`, so the hook should be right there. This comes from the program files, Luma's source and a simulated run of the function, not from a console. If you are building your own update, keeping the original `push` and putting the jump one instruction later should let Luma find the function, but your code then has to allow for the registers already being on the stack. My updates do it that way from v1.9w on, so Luma mod folders should work over them. I tested that by simulation, not on a console.
 
 If you edit the IPS by hand, remember that an IPS offset of `0x454F46` collides with the end marker. Mine has no such record.
 

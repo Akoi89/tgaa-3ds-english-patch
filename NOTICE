@@ -3,12 +3,10 @@ Licence, scope, and whose work is whose
 
 This repository is licensed GPL-3.0-or-later. See LICENSE.
 
-That is not a choice made freely -- it is inherited, and correctly so. The
-upstream project this builds on is GPL-3.0-or-later, and the scripts in tools/
-import its modules directly. Works derived from it carry the same terms, which
-means the source for this project's changes belongs in tools/. It isn't complete
-yet; tools/README.md lists what is missing. The same licence that lets this project exist requires it to pass that
-freedom on.
+The project this builds on is GPL-3.0-or-later, and the scripts in tools/ import
+its modules directly, so this repository has the same licence. The source for the
+changes made here belongs in tools/. It isn't complete yet; tools/README.md lists
+what is missing.
 
 The GPL covers this project's own work: the scripts, and the modifications they
 make. It does not and cannot cover Capcom's content, which is not mine to
@@ -26,32 +24,26 @@ Nothing here grants any rights to:
 
 All of which remain (c) Capcom.
 
-The upstream patch this is built on is the work of its own author, and is
-licensed GPL-3.0-or-later:
-
-    https://github.com/senyarom/tgaa2-en-patch
-
-That project ports Capcom's official English text onto the Japanese 3DS builds,
-with the layout pipeline and font handling that make it possible. Everything
-here sits on top of it. The first game's eight DLC short stories are senyarom's
-carry of Capcom's English, checked by comparing against the Chronicles release
-directly. The English of that DLC's Special Issue and of the second game's two
-mini-episodes was translated from the Japanese for senyarom's project, with
-small changes made here.
-
-Scarlet Study's earlier fan translation made the first playable English 3DS
-build and was used as a reference point throughout:
+Scarlet Study / Fan Translators International made the first playable English
+3DS builds of both games, with the font, rendering and reverse engineering work
+behind them. Their TGAA1 v2.4.1 and TGAA2 v2.1.0 builds sit underneath
+everything here, and the English manual is theirs, with changes made here:
 
     https://www.romhacking.net/translations/6510/
+
+The port of Capcom's script onto the Japanese 3DS builds with its layout tools,
+and the DLC story text this patch started from, are senyarom's, licensed
+GPL-3.0-or-later:
+
+    https://github.com/senyarom/tgaa2-en-patch
 
 THE JAPANESE BASE GAMES ARE NOT DISTRIBUTED HERE, and will not be. That is the
 same line the upstream project draws. You supply your own.
 
 The update and DLC packages that ARE distributed contain Capcom's content with
-English assets substituted -- the same class of artifact upstream releases:
+English assets substituted, the same kind of files upstream releases:
 
     https://github.com/senyarom/tgaa2-en-patch/releases
 
-If you want Capcom's translation properly, buy The Great Ace Attorney
-Chronicles. It is very good, it is on every current platform, and it is the
-reason any of this can exist.
+If you want Capcom's translation as Capcom made it, buy The Great Ace Attorney
+Chronicles.

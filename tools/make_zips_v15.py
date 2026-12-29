@@ -20,7 +20,7 @@ XD = os.path.join(R, 'patches', 'xdelta3.exe')
 META = {
     'TGAA1': dict(jp='Dai Gyakuten Saiban: Naruhodou Ryuunosuke no Bouken', en='The Great Ace Attorney: Adventures',
                   card_delta='2,708', dlc_where='the Episode 0 magazine cover, top left',
-                  dlc_note="The first game's DLC is a big one: it holds the voice galleries, eleven subtitled commentary videos, the rebuilt magazine covers and a playable extra episode. The videos had to be re-encoded with English subtitles, which is why this DLC patch is about 170 MB: that part is genuinely new data, not a repack."),
+                  dlc_note="The first game's DLC is a big one: it holds the voice galleries, eleven subtitled commentary videos, the rebuilt magazine covers and a playable extra episode. The videos had to be re-encoded with English subtitles, which is why this DLC patch is about {dlc_mb} MB: that part is genuinely new data, not a repack."),
     'TGAA2': dict(jp='Dai Gyakuten Saiban 2: Naruhodou Ryuunosuke no Kakugo', en='The Great Ace Attorney 2: Resolve',
                   card_delta='1,075', dlc_where='the costume pack banner, bottom right',
                   dlc_note="The second game's DLC holds the two mini episodes and the costumes. Both episodes are in English; two \"Take that!\" shouts have no English recording and stay Japanese."),
@@ -32,14 +32,13 @@ https://github.com/Akoi89/tgaa-3ds-english-patch
 
 WHAT THIS IS
 
-Capcom's own English localisation from The Great Ace Attorney Chronicles (PC,
-2021), carried onto the Japanese 3DS game: text, voices and art, plus the DLC,
-which no English release ever had. It builds on senyarom's fan patch
-(https://github.com/senyarom/tgaa2-en-patch), which brought Capcom's script
-across; this adds the English voices, the DLC, the art and a long list of layout
-fixes. The change list and known issues are in RELEASE_NOTES.md and DETAILS.md
-on the GitHub page, the testing status in TESTING.md. This file only covers
-patching.
+Capcom's English text and voices and much of the art from The Great Ace
+Attorney Chronicles (PC, 2021), carried onto the Japanese 3DS game, plus the
+DLC in English. It stands on the first playable English 3DS builds, by Scarlet
+Study / Fan Translators International
+(https://www.romhacking.net/translations/6510/). The change list and known
+issues are in RELEASE_NOTES.md and DETAILS.md on the GitHub page, the testing
+status in TESTING.md. This file only covers patching.
 
 Three patches are in this zip, and all three apply to files you make from your
 own dumps:
@@ -64,7 +63,8 @@ WHAT YOU NEED
    your own dump of its Japanese DLC (title ID 0004008C{tid}) as a .cia.
    Dump each title to CIA in GodMode9 with NO decrypt and NO trim option, so
    what you copy to your PC is still encrypted. The DLC was a free eShop
-   download; if it is installed on your console, GodMode9 dumps it too.
+   download; if it is installed on your console, GodMode9 dumps it too. The DLC
+   patch is optional: the game works without the DLC.
 
    It has to be the plain Japanese release. Some download sites list an
    already-translated build of these games next to the Japanese one, and a
@@ -99,13 +99,16 @@ WHAT YOU NEED
 
 APPLY
 
-  xdelta3.exe -d -s "<your game>-decrypted.cci" {g}-{tag}-update.xdelta {upd}
+  Unzip this file and copy your decrypted game and DLC into the same folder.
+  Open PowerShell in that folder, then run:
 
-  xdelta3.exe -d -s "<your DLC> (DLC)-decrypted.cia" {g}-{tag}-DLC.xdelta {g}-EN-DLC-{dlc_tag}.cia
+  .\\xdelta3.exe -d -s "<your game>-decrypted.cci" {g}-{tag}-update.xdelta {upd}
+
+  .\\xdelta3.exe -d -s "<your DLC> (DLC)-decrypted.cia" {g}-{tag}-DLC.xdelta {g}-EN-DLC-{dlc_tag}.cia
 
   optional, for the English HOME menu banner and manual (this one needs a CIA
   dump of an installed title; it will not take a converted cartridge image):
-  xdelta3.exe -d -s "<your game>-decrypted.cci" {g}-{tag}-base.xdelta {g}-EN-base-{tag}.cci
+  .\\xdelta3.exe -d -s "<your game>-decrypted.cci" {g}-{tag}-base.xdelta {g}-EN-base-{tag}.cci
 
 Yes, the update patch reads your whole game image and writes a .cia
 of {mb_range} MB. Most of the update is files that already exist in the game image, so the
@@ -156,8 +159,8 @@ The HOME menu Manual on Azahar is read from the base game, not from the update.
 To see the English manual there, also install the patched base: apply the base
 patch, convert the result to a CIA the way the Console (CFW) paragraph above
 describes, and install it over the Japanese base before the update. A real
-console reads the manual from the update; I haven't confirmed that on hardware
-with a test of my own.
+console reads the manual from the update, and both games' manuals open that way
+on my 3DS.
 
 Back up your save before switching builds. The second game shows a
 corrupted-save prompt if it finds data it does not expect, and confirming
@@ -187,17 +190,22 @@ https://github.com/Akoi89/tgaa-3ds-english-patch/issues/1
 
 CREDIT
 
-The English text, voices and art are Capcom's, from The Great Ace Attorney
-Chronicles. senyarom's patch did the hard part of carrying Capcom's script
-onto the 3DS builds. Scarlet Study made the first playable English 3DS builds
-years earlier; senyarom's importer builds on them, so their work sits
-underneath this patch too. Tools and scripts are
-GPL-3.0 on the GitHub page. If you want Capcom's translation properly, buy
-The Great Ace Attorney Chronicles.
+The English text and voices and much of the art are Capcom's, from The Great
+Ace Attorney Chronicles.
+Scarlet Study / Fan Translators International made the first playable English
+3DS builds, years before this one, with the font, rendering and reverse
+engineering work behind them. Their builds sit underneath this patch, and the
+English manual is theirs, revised here.
+The port of Capcom's script onto the 3DS and the DLC story text this patch
+started from are from senyarom's project
+(https://github.com/senyarom/tgaa2-en-patch).
+Tools and scripts are GPL-3.0 on the GitHub page. If you want Capcom's
+translation properly, buy The Great Ace Attorney Chronicles.
 
 The tooling behind this patch was written with LLM assistance (Claude, through
 Claude Code), and so was some of the first game's DLC text that Capcom never
-made in English. The full statement, including what was generated and what was
+made in English, such as the video subtitles, which began as Gemini transcripts.
+The full statement, including what was generated and what was
 not, is in the README on the GitHub page. No generated audio ships.
 """
 
@@ -232,6 +240,9 @@ def main():
                             res_upd_size='{:,}'.format(f('update', 'result')[1]), res_upd_sha=f('update', 'result')[3],
                             res_dlc_size='{:,}'.format(f('DLC', 'result')[1]), res_dlc_sha=f('DLC', 'result')[3],
                             res_base_size='{:,}'.format(f('base', 'result')[1]), res_base_sha=f('base', 'result')[3])
+        # the size in the sentence about the videos is that of this release's DLC patch, to the nearest 10 MB
+        txt = txt.replace('{dlc_mb}', '%d' % round(f('DLC', 'patch')[1] / 1e6, -1))
+        assert '{' not in txt, 'placeholder left in README'
         for ch in txt:
             assert ord(ch) < 128, 'non-ASCII in README: %r' % ch
         rp = os.path.join(a.out, 'README_%s.txt' % g)
