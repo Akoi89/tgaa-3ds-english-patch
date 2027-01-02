@@ -71,7 +71,7 @@ It needs a dump of the **installed** game and won't take a converted cartridge i
    ```
 
 3. Check the result against the [table below](#what-you-should-get).
-4. Convert it to a CIA in GodMode9: open the file, then NCSD image options, Build CIA from file.
+4. Copy the new `.cci` to your SD card. In GodMode9, open it, then choose NCSD image options, Build CIA from file.
 5. Install that CIA over the Japanese base game. The update and DLC on top stay as they are.
 
 If the HOME menu still shows the Japanese name, reboot. The menu keeps old icons for a while.
@@ -104,7 +104,7 @@ Your files won't have the same hash as mine, and that's fine. The decryptor writ
 
 The ready-made update and `EN-DLC` files on the release page are the same thing, so you can skip this. If you'd rather make them yourself, get `TGAA1-3DS-English-v1.9w-xdelta.zip` or `TGAA2-3DS-English-v1.9w-xdelta.zip`. The patches, `xdelta3.exe` and a readme are inside.
 
-Unzip it, put your decrypted game and DLC in the same folder, open PowerShell there and run these with your own file names in the quotes.
+Unzip it, put your decrypted game in the same folder (and your decrypted DLC, if you want it), open PowerShell there and run these with your own file names in the quotes.
 
 First game:
 
@@ -147,9 +147,9 @@ This edition has the same English text and graphics with Capcom's Japanese audio
 
 It has the same version numbers as the main one, so install one or the other. Its files are the same for a 3DS and an emulator. Whichever you install last is the one that runs. It hasn't been run on a console yet.
 
-1. [Dump and decrypt](#getting-the-right-dump) your game and DLC.
+1. [Dump and decrypt](#getting-the-right-dump) your game, and the DLC if you want it.
 2. Get `TGAA1-3DS-English-JPvoice-v1.9w-xdelta.zip` or `TGAA2-3DS-English-JPvoice-v1.9w-xdelta.zip` and unzip it into a folder with your decrypted files.
-3. Open PowerShell there and run the lines for your game.
+3. Open PowerShell there and run the update line for your game, and the DLC line only if you're making the DLC.
 
    First game:
 

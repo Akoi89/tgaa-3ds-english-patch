@@ -94,7 +94,7 @@ The fan translations of the Special Issue and the mini-episodes come from [senya
 - A modded 3DS with FBI, or the Azahar emulator, with that game already working
 - Free space on the SD card for both the downloaded files and the installed update and DLC: about 1.1 GB for the first game and 0.3 GB for the second. The `.cia` files can be deleted afterwards.
 
-You don't have to patch anything yourself to install the files above.
+The update and DLC with English voices are ready to install. For Japanese voices, you patch your own dumps.
 
 ## <a name="install"></a>Installation
 
