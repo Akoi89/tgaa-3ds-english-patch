@@ -1,6 +1,6 @@
 # Install guide
 
-The short version is in the [README](README.md#install). This page has the details, the optional parts and more fixes. TGAA1 is the first game, *Adventures*, and TGAA2 is the second, *Resolve*. The sizes and hashes of every download are in the [README](README.md#files).
+The short version is in the [README](README.md#installation). This page covers the details, the optional parts and more fixes. TGAA1 is the first game, *Adventures*, and TGAA2 is the second, *Resolve*. The sizes and hashes of every download are in the [README](README.md#files).
 
 - [Installing](#installing)
 - [Emulators](#emulators)
@@ -30,7 +30,7 @@ If your console offers you Capcom's Japanese update, decline it. The offer shoul
 
 ## Emulators
 
-In Azahar, use File, Install CIA for the update and then the DLC, with the Japanese game already installed. If an older version of this patch or another English patch is installed, remove that update first, but not the game.
+In Azahar, use File, Install CIA for the update and then the DLC, with the Japanese game already installed. If an older version of this patch or another English patch is installed, remove that update first: right-click the game in the list and choose Uninstall, then Update. Don't choose Application or Everything, because those remove the game.
 
 Take `TGAA1-EN-DLC-v1.9w.cia` or `TGAA2-EN-DLC-v1.9w.cia` for the DLC. It's the same DLC, version and size as the other one, without Capcom's encryption on the files inside. With the encrypted one, an emulator that has no keys of its own shows a padlock, goes back to the title or refuses to install it.
 
@@ -143,7 +143,7 @@ The first game's DLC patch is about 100 MB because the subtitled videos are new 
 
 ## Japanese voices
 
-This edition has the same English text and pictures with Capcom's Japanese audio: the shouts, story lines, narration, crowd sounds and DLC voices. The one difference in the text is that the first game's Episode 2 opening keeps the page timing of the Japanese recording.
+This edition has the same English text and graphics with Capcom's Japanese audio: the shouts, story lines, narration, cutscenes, crowd sounds and the DLC's voice clips. The DLC's commentary videos are in Japanese with English subtitles in both editions. The one difference in the text is that the first game's Episode 2 opening keeps the page timing of the Japanese recording.
 
 It has the same version numbers as the main one, so install one or the other. Its files are the same for a 3DS and an emulator. Whichever you install last is the one that runs. It hasn't been run on a console yet.
 
@@ -193,7 +193,7 @@ To go back to the English voices, install the main edition's update and DLC over
 
 ## Luma folders and the lock add-on
 
-You don't need any of this to play. It's for people building on the patch.
+These are for people building on the patch. Neither is needed to play.
 
 **Luma mod folders.** From v1.9w, Luma mod folders for these games should work over my updates. I've only tested that by simulation, not on a console. Over v1.9v and older I expect Luma to apply a mod's `code.ips` and skip the files in its `romfs` folder.
 
@@ -203,7 +203,7 @@ You don't need any of this to play. It's for people building on the patch.
 
 - **"target window checksum mismatch":** the source isn't the file the patch was made from. Usually GodMode9 decrypted or trimmed the dump, or it already had a translation on it. [Dump it again](#getting-the-right-dump) and decrypt it on the PC.
 - **The banner patch is refused but the update patch works:** your dump probably comes from a cartridge. The banner patch only takes a dump of an installed game.
-- **The title screen shows an older number:** an older update is still installed and outranks this one. Delete the update, not the game, and install again.
+- **The title screen shows an older number:** an older update is still installed and outranks this one. Delete the update, not the game, and install again. The update's title ID is under [Installing](#installing), and [Emulators](#emulators) has the steps for Azahar.
 - **The number is right but the DLC menu shows an older one:** the DLC is a separate file. Install that too.
 - **The second game reads `ENG 1.0.32`:** v1.9q to v1.9u all show that number. Install the newest update and it won't matter. [How to tell v1.9q and v1.9r apart](DETAILS.md#the-seven-wheel-suitcase-lock-v19r) is in the details, with a spoiler.
 - **A corrupted save prompt in the second game:** decline it, because confirming wipes the slots. The game shows it when it finds data it doesn't expect.
@@ -211,4 +211,4 @@ You don't need any of this to play. It's for people building on the patch.
 - **The manual is still Japanese:** in Azahar, see [The HOME menu manual](#the-home-menu-manual). On a 3DS, check that the update is installed.
 - **`.\xdelta3.exe` isn't recognized:** PowerShell isn't open in the folder with the files.
 
-Still stuck? Tell me in [issue #1](https://github.com/Akoi89/tgaa-3ds-english-patch/issues/1) which file you installed, how, on what device, and what the screen said.
+If none of these help, post in [issue #1](https://github.com/Akoi89/tgaa-3ds-english-patch/issues/1) with the file you installed, how you installed it, the device and what the screen said.
